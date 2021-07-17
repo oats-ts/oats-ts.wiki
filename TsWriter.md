@@ -1,0 +1,1 @@
+# writer (for TypeScript)
