@@ -22,6 +22,8 @@ name(input: any, originalName: string, target: string): string
 
 There is a `nameProvider` function exposed in the `@oats-ts/openapi` package, that gives you reasonable default names.
 
+## The `path` function
+
 ```ts
 path(input: any, name: NameProvider, target: string): string;
 ```
