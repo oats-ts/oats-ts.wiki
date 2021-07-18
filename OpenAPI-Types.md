@@ -6,12 +6,18 @@ Accurate typings is the most essential for working with any API. Since OpenAPI u
 
 The types generator will generate a named Typescript type for each named schema in your OpenAPI document.
 
+### Configuration:
+
 - `name` - Common required among all generators, see [OpenAPI generators](OpenAPI-Generators)
 - `path` - Common required among all generators, see [OpenAPI generators](OpenAPI-Generators)
 - `documentation` - In case `true`, the `description` and `deprecated` fields will be used to generate documentation (if present).
 - `enums` - Determines the style of `enums`. See examples below.
 
+### Example:
+
 ```ts
+import { types } from `@oats-ts/openapi-types-generator`;
+
 const typesGenerator = types({
   name: nameProvider,
   path: byTarget("src/generated"),
@@ -26,7 +32,7 @@ This section will give you examples of the schemas this generator will recognize
 
 ## string
 
-**OpenAPI**:
+**OpenAPI**
 
 ```jsonc
 {
@@ -49,7 +55,7 @@ export type NamedString = string;
 
 ## number
 
-**OpenAPI**:
+**OpenAPI**
 
 ```jsonc
 {
@@ -72,7 +78,7 @@ export type NamedNumber = number;
 
 ## boolean
 
-**OpenAPI**:
+**OpenAPI**
 
 ```jsonc
 {
@@ -99,7 +105,7 @@ Enums are types, for which you have to pick one from a finite set of possible va
 
 While OpenAPI allows anything to go in the `enum` array, Typescript doesn't allow this for `enum` types. The [OpenAPI validator](OpenAPI-Validator) will enforce that enum values are of either `string` or `number` type.
 
-**OpenAPI**:
+**OpenAPI**
 
 ```jsonc
 {
@@ -137,7 +143,7 @@ export type NamedEnum = "Cat" | "Dog" | "Racoon";
 
 Objects are generated as typescript object types, with a finite set of properties. Each property can be of any type listed here.
 
-**OpenAPI**:
+**OpenAPI**
 
 ```jsonc
 {
@@ -215,7 +221,7 @@ export type NamedObject = {
 
 Arrays will be turned to regular typescript array types, the item type of this array is described by the `"items"` field. Any valid type listed here can be in the position of `"items"`.
 
-**OpenAPI**:
+**OpenAPI**
 
 ```jsonc
 {
@@ -243,7 +249,7 @@ export type NamedArray = number[];
 
 Records are objects with an unknown amount of `"string"` fields, where each field has to conform to he same type. Any type listed here can be in the position of `"additionalProperties"`.
 
-**OpenAPI**:
+**OpenAPI**
 
 ```jsonc
 {
@@ -276,7 +282,7 @@ Union types are the only sustainable way of describing polymorphism with OpenAPI
 
 ### union without "discriminator"
 
-**OpenAPI**:
+**OpenAPI**
 
 ```jsonc
 {
@@ -304,10 +310,10 @@ export type NamedPrimitiveUnion = number | string | boolean;
 ### union with "discriminator"
 
 - The `"oneOf"` field must be a list of references (no inline schemas will be accepted)
-- The contents of the `"discriminator"` field must match the contents of the `"oneOf"` field. 
+- The contents of the `"discriminator"` field must match the contents of the `"oneOf"` field.
 - All fields defined in the leaf types that match the name of the discriminator field (`"propertyName"`), will be ignored in favor of the discriminator.
 
-**OpenAPI**:
+**OpenAPI**
 
 ```jsonc
 {
@@ -378,7 +384,7 @@ export type NamedUnionLeaf2 = {
 
 Intersection types create a combined type from multiple types. Be careful when using this, as you can very easly create nonsensical types such as `string & boolean`, which typescript will infer as `never`, since you can make an expression that satisfies both of these types.
 
-**OpenAPI**:
+**OpenAPI**
 
 ```jsonc
 {
@@ -421,7 +427,7 @@ export type NamedIntersection = {
 
 You can derive documentation from the OpenAPI spec by using the `"description"` and `"deprecated"` fields.
 
-**OpenAPI**:
+**OpenAPI**
 
 ```jsonc
 {
