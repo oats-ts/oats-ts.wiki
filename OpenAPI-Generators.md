@@ -33,7 +33,7 @@ path(input: any, name: NameProvider, target: string): string;
 - `target` - In case you are using OpenAPI, this will be one of `OpenAPIGeneratorTarget`'s values, in case you define extra generators, use your own.
 - Expected to return a valid `string` OS dependent path for the given input.
 
-There are multiple path providers exposed in the package, that give you the following by default.
+There are multiple path providers exposed in the `@oats-ts/openapi` package:
 
 - `singleFile` - This will provide the same path for each item, meaning all goes into the same file.
 - `byTarget` - This will povide the name based on the generator target. You can customize this.
