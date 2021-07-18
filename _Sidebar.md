@@ -1,8 +1,13 @@
 - [Home](Home)
+- [Generator API]
+  - [Readers](Readers)
+  - [Content validators](Validators)
+  - [Code generators](CodeGenerators)
+  - [Writers](Writers)
 - [OpenAPI](OpenAPI)
   - [Reader](OpenAPI-Reader)
   - [Validator](OpenAPI-Validator)
-  - Generators
+  - [Generators](OpenAPI-Generators)
     - [Types](OpenAPI-Types)
     - [Operations](OpenAPI-Operations)
     - [Parameter types](OpenAPI-ParameterTypes)

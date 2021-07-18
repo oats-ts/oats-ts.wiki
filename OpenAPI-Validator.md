@@ -1,1 +1,1 @@
-# validator (for OpenAPI)
+# Validator (for OpenAPI)

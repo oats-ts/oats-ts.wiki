@@ -1,1 +1,1 @@
-# type guards generator
+# Type guards generator

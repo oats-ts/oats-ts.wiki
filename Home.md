@@ -1,6 +1,6 @@
 # 🌱 oats
 
-This package aims to provide a solution for generating code from API-describing documents such as OpenAPI or AsyncAPI.
+This project aims to provide a solution for generating code from API-describing documents such as OpenAPI or AsyncAPI.
 
 # why?
 
@@ -64,9 +64,3 @@ Then run it:
 ```bash
 ts-node generate.ts
 ```
-
-- There is not rigid runner. You run this however you want. You could even write this in JS.
-- Each part, like `reader`, `validator`, individual generators, and `writer` has a clear purpose.
-- You can replace each, in case the one provided doesn't suit your needs.
-- You can add as many extra generators as you wish, this wiki will serve as a great resource.
-

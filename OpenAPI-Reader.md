@@ -1,1 +1,1 @@
-# reader (for OpenAPI)
+# Reader (for OpenAPI)
