@@ -111,10 +111,9 @@ In case you want type guards for all the types in your schema, you can do that t
 
 - `name` - Common required among all generators, see [OpenAPI generators](OpenAPI-Generators)
 - `path` - Common required among all generators, see [OpenAPI generators](OpenAPI-Generators)
-- `references` - In case it's `true`, references will be checked using their respective type guards (if any) or with deep checks, otherwise references will not be checked.
+- `references` - In case it's `true`, references will be checked using their respective type guards (if any) or with deep checks, otherwise references will not be checked. References for union types, and direct, named references will always be checked, no matter if `references` is `true` or `false`.
 - `arrays` - In case it's `true`, array items will be checked, otherwise arrays will only be tested using `Array.isArray`.
 - `records` - In case it's `true`, record values will be checked, otherwise records will be type checked.
-- `unionReferences` - In case `true`, union types will still be checked if `references` are turned off, otherwise union type guards will be useless if `references` are turned off, as they exclusively allow references (see [types generator](OpenAPI-Types) if this sounds unfamiliar).
 
 ### Example
 
@@ -127,7 +126,6 @@ const typeGuardsGenerator = typeGuards({
   references: true,
   arrays: true,
   records: true,
-  unionReferences: true,
 });
 ```
 
