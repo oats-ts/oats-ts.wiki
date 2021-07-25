@@ -20,8 +20,8 @@ If you'd like to use the `"content"` field for describing parameters, you need t
 
 ### Configuration:
 
-- `name` - Common required among all generators, see [OpenAPI generators](OpenAPI-Generators)
-- `path` - Common required among all generators, see [OpenAPI generators](OpenAPI-Generators)
+- `name` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
+- `path` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
 - `documentation` - In case `true`, the `description` and `deprecated` fields will be used to generate documentation (if present).
 
 ### Example

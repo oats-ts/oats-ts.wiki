@@ -8,8 +8,8 @@ The types generator will generate a named Typescript type for each named schema 
 
 ### Configuration:
 
-- `name` - Common required among all generators, see [OpenAPI generators](OpenAPI-Generators)
-- `path` - Common required among all generators, see [OpenAPI generators](OpenAPI-Generators)
+- `name` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
+- `path` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
 - `documentation` - In case `true`, the `description` and `deprecated` fields will be used to generate documentation (if present).
 - `enums` - Determines the style of `enums`. See examples below.
 

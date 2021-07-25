@@ -10,8 +10,8 @@ These validators will never throw an error, no matter what input you pass in. In
 
 ### Configuration
 
-- `name` - Common required among all generators, see [OpenAPI generators](OpenAPI-Generators)
-- `path` - Common required among all generators, see [OpenAPI generators](OpenAPI-Generators)
+- `name` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
+- `path` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
 - `references` - In case it's `true`, references will be checked using their respective validators (if any) or with deep checks, otherwise references will not be checked. References for union types, and direct, named references will always be checked, no matter if `references` is `true` or `false`.
 - `arrays` - In case it's `true`, array items will be checked, otherwise arrays will typed checked, and their items never validated.
 - `records` - In case it's `true`, record values will be checked, otherwise records will be type checked, and their key-value pairs never checked.
