@@ -113,7 +113,7 @@ In case you want type guards for all the types in your schema, you can do that t
 - `path` - Common required among all generators, see [OpenAPI generators](OpenAPI-Generators)
 - `references` - In case it's `true`, references will be checked using their respective type guards (if any) or with deep checks, otherwise references will not be checked. References for union types, and direct, named references will always be checked, no matter if `references` is `true` or `false`.
 - `arrays` - In case it's `true`, array items will be checked, otherwise arrays will only be tested using `Array.isArray`.
-- `records` - In case it's `true`, record values will be checked, otherwise records will be type checked.
+- `records` - In case it's `true`, record values will be checked, otherwise records will be type checked if they are objects.
 
 ### Example
 
