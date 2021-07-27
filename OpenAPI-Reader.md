@@ -1,4 +1,4 @@
-The OpenAPI reader is capable of reading an OpenAPI 3.x document (either from json or yaml formats), and turning it into a format that [OpenAPI generators](OpenAPI-Generators) can consume. For more info about how readers work, check out the [readers](GeneratorAPI-Readers) page.
+The OpenAPI reader is capable of reading an OpenAPI 3.x document (either from json or yaml formats), and turning it into a format that [OpenAPI generators](OpenAPI-Generators) can consume. For more info about how readers work, check out the [readers](Generator-API-Readers) page.
 
 The main responsibilities of the OpenAPI reader are the following:
 
@@ -23,7 +23,7 @@ import { reader } from "@oats-ts/openapi-reader";
 const openAPIReader = reader({ path: "schema.json" });
 ```
 
-The value returned by the reader when called is wrapped in a `Result` type (more about it on the [generator API](GeneratorAPI) page), looks like this:
+The value returned by the reader when called is wrapped in a `Result` type (more about it on the [generator API](Generator-API) page), looks like this:
 
 ```ts
 export declare type OpenAPIReadOutput = {
