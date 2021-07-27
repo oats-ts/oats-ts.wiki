@@ -1,6 +1,4 @@
-# Writer (for TypeScript)
-
-The typescript writer is the backbone of typescript serialization for OpenAPI generators, and will be for upcoming generators too, that provide typescript-AST based outputs.
+The Typescript writer is the backbone of typescript serialization for OpenAPI generators, and will be for upcoming generators too, that provide typescript-AST based outputs.
 
 ## Configuration:
 

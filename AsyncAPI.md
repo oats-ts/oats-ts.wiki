@@ -1,5 +1,3 @@
-# AsyncAPI workflow
-
 Currently being worked on...
 
 ## Checklist

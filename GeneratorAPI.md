@@ -1,5 +1,3 @@
-# Generator API
-
 The generator API allows you to create 4 step code generators from any source. Steps are the following:
 
 - **_Read_** - read the raw input and do any transformation on it, that are necessary for the next step. Resolve references, ensure structure is correct, etc.

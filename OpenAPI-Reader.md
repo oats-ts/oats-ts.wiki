@@ -1,5 +1,3 @@
-# Reader (for OpenAPI)
-
 The OpenAPI reader is capable of reading an OpenAPI 3.x document (either from json or yaml formats), and turning it into a format that [OpenAPI generators](OpenAPI-Generators) can consume. For more info about how readers work, check out the [readers](GeneratorAPI-Readers) page.
 
 The main responsibilities of the OpenAPI reader are the following:

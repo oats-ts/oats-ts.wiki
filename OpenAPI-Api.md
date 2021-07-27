@@ -1,5 +1,3 @@
-# Api generator
-
 Structures emited by this generator are meant to make it easier to use the [operations](OpenAPI-Operations).
 
 ## Basic usage

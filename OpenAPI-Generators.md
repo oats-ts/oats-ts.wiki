@@ -1,5 +1,3 @@
-# OpenAPI generators
-
 OpenAPI generators provided by this project, share a set of common traits.
 
 - Each generate one or more `OpenAPIGeneratorTarget`s

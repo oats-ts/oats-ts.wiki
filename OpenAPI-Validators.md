@@ -1,5 +1,3 @@
-# Validators generator
-
 Validators are designed to check if your data has the correct shape according to your OpenAPI spec, and give you readable error messages (without throwing `Error`s), that you can use either on the UI or during development.
 
 ## Basic usage

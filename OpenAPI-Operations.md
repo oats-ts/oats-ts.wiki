@@ -1,6 +1,4 @@
-# Operations generator
-
-Operations represent the actuall HTTP requests you can make against the API defined by the OpenAPI document you are generating for.
+Operations represent the actual HTTP requests you can make against the API defined by the OpenAPI document you are generating for.
 
 ## Basic usage
 

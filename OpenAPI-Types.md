@@ -1,5 +1,3 @@
-# Types generator
-
 Accurate typings is the most essential for working with any API. Since OpenAPI uses a variant of JSON schema, which was meant for _validating_ types, some fields are ignored, and some have restrictions on them, in order to create reasonable Typescript typings. On this page you'll see examples for each.
 
 ## Basic usage

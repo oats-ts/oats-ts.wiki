@@ -1,5 +1,3 @@
-# Type guards generator
-
 Type guards are typescripts way to typecheck and typecast a value of unknow type at the same time. Read more about it [here](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates).
 
 ## Basic usage

@@ -1,5 +1,3 @@
-# Parameter types generator
-
 This generator generate typings for 3 of 4 types, the OpenAPI spec allows. The 4th, `"cookie"` parameters are ignored, as these parameters are redundant, and can be described by either one of the other 3, most commonly `"header"` parameters. The recognized 3 parameter kinds are:
 
 - `"path"` - Will be present in the URL, works in combination with the URL templates defined in [Paths Object](https://swagger.io/specification/#paths-object).
