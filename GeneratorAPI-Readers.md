@@ -1,5 +1,3 @@
-# Readers
-
 Readers are the first step of code generation, and are represented by the `ContentReader` type, that looks like this:
 
 ```ts
