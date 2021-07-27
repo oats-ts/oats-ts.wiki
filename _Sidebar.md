@@ -13,6 +13,6 @@
 - [Generator API](Generator-API)
   - [Readers](Generator-API-Readers)
   - [Content validators](Generator-API-Validators)
-  - [Code generators](Generator-API-CodeGenerators)
+  - [Code generators](Generator-API-Code-Generators)
   - [Writers](Generator-API-Writers)
 - [AsyncAPI](AsyncAPI)
