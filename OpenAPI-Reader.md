@@ -20,7 +20,7 @@ The main responsibilities of the OpenAPI reader are the following:
 ```ts
 import { reader } from "@oats-ts/openapi-reader";
 
-const openAPIReader = reader({ path: "kitchenSink.json" });
+const openAPIReader = reader({ path: "schema.json" });
 ```
 
 The value returned by the reader when called is wrapped in a `Result` type (more about it on the [generator API](GeneratorAPI) page), looks like this:

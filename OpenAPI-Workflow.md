@@ -23,7 +23,7 @@ const common: OpenAPIGeneratorConfig = {
 generate({
     log: true,
     validator: validator(),
-    reader: reader({ path: 'my-schema.json' }),
+    reader: reader({ path: 'schema.json' }),
     generators: [
       types({
         ...common,
