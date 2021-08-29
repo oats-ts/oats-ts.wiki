@@ -5,7 +5,7 @@ Oats is a collection of many small packages, this page aims to summarize them.
 ## Common
 
 | Package name               | Type                         | Function                                                                                |
-|----------------------------|------------------------------|-----------------------------------------------------------------------------------------|
+| -------------------------- | ---------------------------- | --------------------------------------------------------------------------------------- |
 | @oats-ts/generator         | devDependency                | Contains basic generator harness, logging and types commonly used by all other packages |
 | @oats-ts/validators        | devDependency and dependency | Generic purpose, function based validator library                                       |
 | @oats-ts/typescript-writer | devDependency                | Common writer step implementation, used by everything that generates typescript         |
@@ -13,7 +13,7 @@ Oats is a collection of many small packages, this page aims to summarize them.
 ## OpenAPI
 
 | Package name                               | Type          | Function                                                                                      |
-|--------------------------------------------|---------------|-----------------------------------------------------------------------------------------------|
+| ------------------------------------------ | ------------- | --------------------------------------------------------------------------------------------- |
 | @oats-ts/openapi                           | devDependency | Contains common types and name/path providers for OpenAPI                                     |
 | @oats-ts/openapi-reader                    | devDependency | Reader step, capable of resolving, reading and structurally validating OpenAPI documents      |
 | @oats-ts/openapi-validator                 | devDependency | Validator step, capable of semantically validating the OpenAPI reader outputs                 |
@@ -24,24 +24,26 @@ Oats is a collection of many small packages, this page aims to summarize them.
 | @oats-ts/openapi-parameter-types-generator | devDependency | Generates parameter types for OpenAPI parameters                                              |
 | @oats-ts/openapi-api-generator             | devDependency | Generates API type/implementation/mock stub for all OpenAPI operations in an OpenAPI document |
 | @oats-ts/http                              | dependency    | Runtime package for executing http requests, and related typings                              |
-| @oats-ts/openapi-parameter-serialization   | dependency    | Runtime package, containing serializers for all specced OpenAPI parameter formats                                |
+| @oats-ts/openapi-parameter-serialization   | dependency    | Runtime package, containing serializers for all specced OpenAPI parameter formats             |
 
 ### Installation
 
+#### Dev dependencies
+
 ```bash
-# dev dependencies
-
 npm install --save-dev @oats-ts/generator @oats-ts/openapi @oats-ts/openapi-reader @oats-ts/openapi-validator @oats-ts/openapi-types-generator @oats-ts/openapi-type-guards-generator @oats-ts/openapi-validators-generator @oats-ts/openapi-operations-generator @oats-ts/openapi-parameter-types-generator @oats-ts/openapi-api-generator @oats-ts/typescript-writer
+```
 
-# runtime dependencies
+#### Runtime dependencies
 
+```bash
 npm install --save @oats-ts/validators @oats-ts/http @oats-ts/openapi-parameter-serialization
 ```
 
 # AsyncAPI
 
 | Package name                                 | Type          | Function                                                                                      |
-|----------------------------------------------|---------------|-----------------------------------------------------------------------------------------------|
+| -------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------- |
 | @oats-ts/asyncapi                            | devDependency | Contains common types and name/path providers for AsyncAPI                                    |
 | @oats-ts/asyncapi-reader                     | devDependency | Reader step, capable of resolving, reading and structurally validating AsyncAPI documents     |
 | @oats-ts/asyncapi-validator (TODO)           | devDependency | Validator step, capable of semantically validating the AsyncAPI reader outputs (TODO)         |
@@ -55,12 +57,14 @@ npm install --save @oats-ts/validators @oats-ts/http @oats-ts/openapi-parameter-
 
 ### Installation
 
+#### dev dependencies
+
 ```bash
-# dev dependencies
-
 npm install --save-dev @oats-ts/generator @oats-ts/asyncapi @oats-ts/asyncapi-reader @oats-ts/asyncapi-types-generator @oats-ts/asyncapi-type-guards-generator @oats-ts/asyncapi-validators-generator @oats-ts/asyncapi-ws-channels-generator @oats-ts/asyncapi-ws-api-generator @oats-ts/typescript-writer
+```
 
-# runtime dependencies
+#### runtime dependencies
 
+```bash
 npm install --save @oats-ts/validators @oats-ts/asyncapi-ws-client @oats-ts/asyncapi-ws-parameter-serialization
 ```
