@@ -10,8 +10,8 @@ Type guards have 2 flavours. These are distinguished by the configuration you pr
 
 ### Info
 
-ID: `json-schema/type-guards`
-Package: `@oats-ts/json-schema-type-guards-generator`
+- ID: `json-schema/type-guards`
+- Package: `@oats-ts/json-schema-type-guards-generator`
 
 ## Discriminator-based type guards
 

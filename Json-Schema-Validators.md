@@ -8,8 +8,8 @@ These validators will never throw an error, no matter what input you pass in. In
 
 ### Info
 
-ID: `json-schema/type-validator`
-Package: `@oats-ts/json-schema-validators-generator`
+- ID: `json-schema/type-guards`
+- Package: `@oats-ts/json-schema-type-guards-generator`
 
 ### Configuration
 
