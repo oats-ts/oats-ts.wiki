@@ -4,24 +4,21 @@ Accurate typings is the most essential for working with any API. Since OpenAPI u
 
 The types generator will generate a named Typescript type for each named schema in your OpenAPI document.
 
+### Info
+
+ID: `json-schema/type`
+Package: `@oats-ts/json-schema-types-generator`
+
 ### Configuration:
 
-- `name` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
-- `path` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
-- `documentation` - In case `true`, the `description` and `deprecated` fields will be used to generate documentation (if present).
-- `enums` - Determines the style of `enums`. See examples below.
+- `documentation` - In case `true`, the `description` and `deprecated` fields will be used to generate JSDoc on types and fields (if present).
 
 ### Example:
 
 ```ts
 import { types } from `@oats-ts/openapi-types-generator`;
 
-const typesGenerator = types({
-  name: nameProvider,
-  path: byTarget("src/generated"),
-  documentation: true,
-  enums: true,
-});
+const typesGenerator = types({ documentation: true });
 ```
 
 ## Output
@@ -97,6 +94,34 @@ export type NamedNumber = number;
 export type NamedBoolean = boolean;
 ```
 
+## literal
+
+> **WARNING**: This is a standard json schema feature that is not supported by the OpenAPI spec (yet). **Use it with caution**. Documentation can be found [here](https://json-schema.org/understanding-json-schema/reference/generic.html#constant-values).
+
+Literal types are primitive types that can have one possible value.
+
+**OpenAPI**
+
+```jsonc
+{
+  // ...
+  "components": {
+    "schemas": {
+      "NamedLiteral": {
+        "type": "string", // Optional, can be ommited
+        "const": "Cat"
+      }
+    }
+  }
+}
+```
+
+**Output**
+
+```ts
+export type NamedLiteral = 'Cat';
+```
+
 ## enum
 
 Enums are types, for which you have to pick one from a finite set of possible values.
@@ -121,20 +146,8 @@ While OpenAPI allows anything to go in the `enum` array, Typescript doesn't allo
 
 **Output**
 
-In case the `enums` field is set to `true` in the configuration:
-
 ```ts
-export enum NamedEnum {
-  Cat = "Cat",
-  Dog = "Dog",
-  Racoon = "Racoon",
-}
-```
-
-In case the `enums` field is set to `false` in the configuration:
-
-```ts
-export type NamedEnum = "Cat" | "Dog" | "Racoon";
+export type NamedEnum = 'Cat' | 'Dog' | 'Racoon';
 ```
 
 ## object
@@ -243,6 +256,53 @@ Arrays will be turned to regular typescript array types, the item type of this a
 export type NamedArray = number[];
 ```
 
+## tuple
+
+> **WARNING**: This is a standard json schema feature that is not supported by the OpenAPI spec (yet). **Use it with caution**. Documentation can be found [here](https://json-schema.org/understanding-json-schema/reference/array.html#tuple-validation).
+
+Tuples are fixed-length arrays, where you can type each item separately.
+
+**OpenAPI**
+
+```jsonc
+{
+  // ...
+  "components": {
+    "schemas": {
+      "NamedTuple": {
+        // Optional
+        "type": "array",
+        // This means a tuple with 3 items.
+        // each item will be typed according to the schema at the appropriate index.
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "boolean"
+          }
+        ],
+        // This is the only way to make tuple items required.
+        // The value 2 here means, that the first 2 elements are required, the rest is optional.
+        "minItems": 2,
+        // Items will be ignored by the generators, but it's best to explicitly
+        // say there will be no other items other than "prefixItems"
+        "items": false
+      }
+    }
+  }
+}
+```
+
+**Output**
+
+```ts
+export type NamedTuple = [number, string, boolean?];
+```
+
 ## record
 
 Records are objects with an unknown amount of `"string"` fields, where each field has to conform to he same type. Any type listed here can be in the position of `"additionalProperties"`.
@@ -289,9 +349,15 @@ Union types are the only sustainable way of describing polymorphism with OpenAPI
     "schemas": {
       "NamedPrimitiveUnion": {
         "oneOf": [
-          { "type": "number" },
-          { "type": "string" },
-          { "type": "boolean" }
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "boolean"
+          }
         ]
       }
     }
@@ -368,19 +434,19 @@ The leaf types:
 
 ```ts
 export type NamedUnionLeaf1 = {
-  type: "NamedUnionLeaf1";
+  type: 'NamedUnionLeaf1';
   namedUnionLeaf1Property?: string;
 };
 
 export type NamedUnionLeaf2 = {
-  type: "NamedUnionLeaf2";
+  type: 'NamedUnionLeaf2';
   namedUnionLeaf2Property?: number;
 };
 ```
 
 ## intersection type
 
-Intersection types create a combined type from multiple types. Be careful when using this, as you can very easly create nonsensical types such as `string & boolean`, which typescript will infer as `never`, since you can make an expression that satisfies both of these types.
+Intersection types create a combined type from multiple types. Be careful when using this, as you can very easly create nonsensical types such as `string & boolean`, which typescript will infer as `never`, since you cannot make an expression that satisfies both of these types.
 
 **OpenAPI**
 

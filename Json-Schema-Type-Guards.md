@@ -8,14 +8,17 @@ These functions will never throw an error, no matter what input you pass in. In 
 
 Type guards have 2 flavours. These are distinguished by the configuration you provide.
 
+### Info
+
+ID: `json-schema/type-guards`
+Package: `@oats-ts/json-schema-type-guards-generator`
+
 ## Discriminator-based type guards
 
 In case you only want type guard functions for the type alternatives of discriminated union types (see [types generator](OpenAPI-Types) if this sounds unfamiliar), this might be the ideal choice for you. This is the most performant of all the options.
 
 ### Configuration
 
-- `name` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
-- `path` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
 - `discriminatorBased` - Must be `true`
 
 ### Example
@@ -85,19 +88,11 @@ This will result in 2 generated type guard function, that only checks for the va
 
 ```ts
 export function isNamedUnionLeaf1(input: any): input is NamedUnionLeaf1 {
-  return (
-    input !== null &&
-    typeof input === "object" &&
-    input.type === "NamedUnionLeaf1"
-  );
+  return input !== null && typeof input === 'object' && input.type === 'NamedUnionLeaf1';
 }
 
 export function isNamedUnionLeaf2(input: any): input is NamedUnionLeaf2 {
-  return (
-    input !== null &&
-    typeof input === "object" &&
-    input.type === "NamedUnionLeaf2"
-  );
+  return input !== null && typeof input === 'object' && input.type === 'NamedUnionLeaf2';
 }
 ```
 
@@ -107,8 +102,6 @@ In case you want type guards for all the types in your schema, you can do that t
 
 ### Configuration
 
-- `name` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
-- `path` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
 - `references` - In case it's `true`, references will be checked using their respective type guards (if any) or with deep checks, otherwise references will not be checked. References for union types, and direct, named references will always be checked, no matter if `references` is `true` or `false`.
 - `arrays` - In case it's `true`, array items will be checked, otherwise arrays will only be tested using `Array.isArray`.
 - `records` - In case it's `true`, record values will be checked, otherwise records will be type checked if they are objects.
@@ -176,21 +169,21 @@ export function isNamedObject(input: any): input is NamedObject {
   return (
     // Basic type assertion
     input !== null &&
-    typeof input === "object" &&
+    typeof input === 'object' &&
     // Required fields must be of appropriate type
-    typeof input.booleanProperty === "boolean" &&
-    typeof input.numberProperty === "number" &&
+    typeof input.booleanProperty === 'boolean' &&
+    typeof input.numberProperty === 'number' &&
     // Optional fields can be either null/undefined or the appropriate type
     (input.optionalBooleanProperty === null ||
       input.optionalBooleanProperty === undefined ||
-      typeof input.optionalBooleanProperty === "boolean") &&
+      typeof input.optionalBooleanProperty === 'boolean') &&
     (input.optionalNumberProperty === null ||
       input.optionalNumberProperty === undefined ||
-      typeof input.optionalNumberProperty === "number") &&
+      typeof input.optionalNumberProperty === 'number') &&
     (input.optionalStringProperty === null ||
       input.optionalStringProperty === undefined ||
-      typeof input.optionalStringProperty === "string") &&
-    typeof input.stringProperty === "string"
+      typeof input.optionalStringProperty === 'string') &&
+    typeof input.stringProperty === 'string'
   );
 }
 ```
@@ -223,9 +216,7 @@ In case `arrays` is `true`:
 
 ```ts
 export function isNamedStringArray(input: any): input is NamedStringArray {
-  return (
-    Array.isArray(input) && input.every((item: any) => typeof item === "string")
-  );
+  return Array.isArray(input) && input.every((item: any) => typeof item === 'string');
 }
 ```
 
@@ -266,9 +257,7 @@ In case `records` is `true`:
 ```ts
 export function isNamedRecord(input: any): input is NamedRecord {
   return (
-    input !== null &&
-    typeof input === "object" &&
-    Object.keys(input).every((key) => typeof input[key] === "number")
+    input !== null && typeof input === 'object' && Object.keys(input).every((key) => typeof input[key] === 'number')
   );
 }
 ```
@@ -277,7 +266,7 @@ In case `records` is `false`:
 
 ```ts
 export function isNamedRecord(input: any): input is NamedRecord {
-  return input !== null && typeof input === "object";
+  return input !== null && typeof input === 'object';
 }
 ```
 
@@ -312,7 +301,7 @@ In case `references` is `true`:
 export function isNamedComplexObject(input: any): input is NamedComplexObject {
   return (
     input !== null &&
-    typeof input === "object" &&
+    typeof input === 'object' &&
     (input.referenceProperty === null ||
       input.referenceProperty === undefined ||
       isNamedRecord(input.referenceProperty))
@@ -324,6 +313,6 @@ In case `references` is `false`:
 
 ```ts
 export function isNamedComplexObject(input: any): input is NamedComplexObject {
-  return input !== null && typeof input === "object";
+  return input !== null && typeof input === 'object';
 }
 ```

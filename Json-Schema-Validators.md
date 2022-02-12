@@ -6,10 +6,13 @@ The validators generator will generate validators for each named schema that tak
 
 These validators will never throw an error, no matter what input you pass in. In case they do it's a bug, please report it.
 
+### Info
+
+ID: `json-schema/type-validator`
+Package: `@oats-ts/json-schema-validators-generator`
+
 ### Configuration
 
-- `name` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
-- `path` - Commonly required among all generators, see [OpenAPI generators](OpenAPI-Generators)
 - `references` - In case it's `true`, references will be checked using their respective validators (if any) or with deep checks, otherwise references will not be checked. References for union types, and direct, named references will always be checked, no matter if `references` is `true` or `false`.
 - `arrays` - In case it's `true`, array items will be checked, otherwise arrays will typed checked, and their items never validated.
 - `records` - In case it's `true`, record values will be checked, otherwise records will be type checked, and their key-value pairs never checked.
@@ -33,10 +36,7 @@ const validatorsGenerator = validators({
 For validating the `@oats-ts/validators` package is being used. `Validator`s will be created by function composition. A `Validator` function looks like this:
 
 ```ts
-export type Validator<T> = (
-  input: T,
-  config?: Partial<ValidatorConfig>
-) => Issue[];
+export type Validator<T> = (input: T, config?: Partial<ValidatorConfig>) => Issue[];
 ```
 
 The returned `Issue`s has the following shape:
@@ -49,7 +49,7 @@ export type Issue = {
   message: string;
 };
 
-export type Severity = "error" | "warning" | "info";
+export type Severity = 'error' | 'warning' | 'info';
 ```
 
 The package also exposes a few basic validators, that are used by this package (and is used all over the generators as well):
@@ -116,14 +116,7 @@ Named object with primitive fields
 **Output**
 
 ```ts
-import {
-  boolean,
-  number,
-  object,
-  optional,
-  shape,
-  string,
-} from "@oats-ts/validators";
+import { boolean, number, object, optional, shape, string } from '@oats-ts/validators';
 
 export const namedObjectValidator = object(
   shape({
@@ -133,7 +126,7 @@ export const namedObjectValidator = object(
     optionalNumberProperty: optional(number()),
     optionalStringProperty: optional(string()),
     stringProperty: string(),
-  })
+  }),
 );
 ```
 
@@ -193,37 +186,24 @@ Named object with with complex fields
 **Output**
 
 ```ts
-import {
-  array,
-  boolean,
-  enumeration,
-  items,
-  lazy,
-  object,
-  optional,
-  record,
-  shape,
-  string,
-} from "@oats-ts/validators";
+import { array, boolean, enumeration, items, lazy, object, optional, record, shape, string } from '@oats-ts/validators';
 
 export const namedComplexObjectValidator = object(
   shape({
-    enumProperty: optional(enumeration(["Racoon", "Dog", "Cat"])),
+    enumProperty: optional(enumeration(['Racoon', 'Dog', 'Cat'])),
     enumReferenceProperty: optional(lazy(() => namedEnumValidator)),
     recordProperty: optional(object(record(string(), boolean()))),
-    referenceArrayProperty: optional(
-      array(items(lazy(() => namedRecordValidator)))
-    ),
+    referenceArrayProperty: optional(array(items(lazy(() => namedRecordValidator)))),
     referenceProperty: optional(lazy(() => namedRecordValidator)),
     referenceRecordProperty: optional(
       object(
         record(
           string(),
-          lazy(() => namedRecordValidator)
-        )
-      )
+          lazy(() => namedRecordValidator),
+        ),
+      ),
     ),
     stringArrayProperty: optional(array(items(string()))),
-  })
+  }),
 );
 ```
