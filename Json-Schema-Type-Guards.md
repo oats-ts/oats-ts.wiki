@@ -13,13 +13,13 @@ Type guards have 2 flavours. These are distinguished by the configuration you pr
 - ID: `json-schema/type-guards`
 - Package: `@oats-ts/json-schema-type-guards-generator`
 
-## Discriminator-based type guards
+### Configuration
 
-In case you only want type guard functions for the type alternatives of discriminated union types (see [types generator](OpenAPI-Types) if this sounds unfamiliar), this might be the ideal choice for you. This is the most performant of all the options.
+Type guards will be generated for each named type. Type guards help safely determining if a value of `unknown` or `any` type is matching a type in you are looking for.
 
 ### Configuration
 
-- `discriminatorBased` - Must be `true`
+- `ignore` - Function that will run with each schema (not just the top level, named schemas), and if it returns `true`, no type guard will be generated for the given schema part. This is helpful in case you have big array/record fields or entities, that would be costly to check.
 
 ### Example
 
@@ -27,96 +27,8 @@ In case you only want type guard functions for the type alternatives of discrimi
 import { typeGuards } from `@oats-ts/openapi-type-guards-generator`;
 
 const typeGuardsGenerator = typeGuards({
-  name: nameProvider,
-  path: byTarget("src/generated"),
-  discriminatorBased: true,
-});
-```
-
-## Output
-
-No type guards will be generated for any type other than type alterntives of union types.
-
-**OpenAPI**
-
-```jsonc
-{
-  // ...
-  "components": {
-    "schemas": {
-      "NamedUnion": {
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "NamedUnionLeaf1": "#/components/schemas/NamedUnionLeaf1",
-            "NamedUnionLeaf2": "#/components/schemas/NamedUnionLeaf2"
-          }
-        },
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/NamedUnionLeaf1"
-          },
-          {
-            "$ref": "#/components/schemas/NamedUnionLeaf2"
-          }
-        ]
-      },
-      "NamedUnionLeaf1": {
-        "type": "object",
-        "properties": {
-          "namedUnionLeaf1Property": {
-            "type": "string"
-          }
-        }
-      },
-      "NamedUnionLeaf2": {
-        "type": "object",
-        "properties": {
-          "namedUnionLeaf2Property": {
-            "type": "number"
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-**Output**
-
-This will result in 2 generated type guard function, that only checks for the value of the discriminator field (other than object type and presence checks):
-
-```ts
-export function isNamedUnionLeaf1(input: any): input is NamedUnionLeaf1 {
-  return input !== null && typeof input === 'object' && input.type === 'NamedUnionLeaf1';
-}
-
-export function isNamedUnionLeaf2(input: any): input is NamedUnionLeaf2 {
-  return input !== null && typeof input === 'object' && input.type === 'NamedUnionLeaf2';
-}
-```
-
-## Generic type guards
-
-In case you want type guards for all the types in your schema, you can do that too. This will be less performant, and result in more code than the discriminator based option, but provide more safety.
-
-### Configuration
-
-- `references` - In case it's `true`, references will be checked using their respective type guards (if any) or with deep checks, otherwise references will not be checked. References for union types, and direct, named references will always be checked, no matter if `references` is `true` or `false`.
-- `arrays` - In case it's `true`, array items will be checked, otherwise arrays will only be tested using `Array.isArray`.
-- `records` - In case it's `true`, record values will be checked, otherwise records will be type checked if they are objects.
-
-### Example
-
-```ts
-import { typeGuards } from `@oats-ts/openapi-type-guards-generator`;
-
-const typeGuardsGenerator = typeGuards({
-  name: nameProvider,
-  path: byTarget("src/generated"),
-  references: true,
-  arrays: true,
-  records: true,
+  // Generated type guard will skip each schema that has an x-ignore-validation field which is true.
+  ignore: (schema: any, uri: string) => Boolean(schema["x-ignore-validation"])
 });
 ```
 
@@ -190,8 +102,6 @@ export function isNamedObject(input: any): input is NamedObject {
 
 # Arrays
 
-Arrays are always type checked using `Array.isArray` (in case in an object field position, the same rules apply when they are required or optional as for primitive fields), and in case the `arrays` configuration `flag` is true their contents are validated.
-
 **OpenAPI**
 
 ```jsonc
@@ -212,25 +122,13 @@ Arrays are always type checked using `Array.isArray` (in case in an object field
 
 **Output**
 
-In case `arrays` is `true`:
-
 ```ts
 export function isNamedStringArray(input: any): input is NamedStringArray {
   return Array.isArray(input) && input.every((item: any) => typeof item === 'string');
 }
 ```
 
-In case `arrays` is `false`:
-
-```ts
-export function isNamedStringArray(input: any): input is NamedStringArray {
-  return Array.isArray(input);
-}
-```
-
 # Records
-
-Records are always type checked using `typeof` (in case in an object field position, the same rules apply when they are required or optional as for primitive fields), and in case the `records` configuration flag is `true` their contents are validated.
 
 **OpenAPI**
 
@@ -252,8 +150,6 @@ Records are always type checked using `typeof` (in case in an object field posit
 
 **Output**
 
-In case `records` is `true`:
-
 ```ts
 export function isNamedRecord(input: any): input is NamedRecord {
   return (
@@ -262,17 +158,7 @@ export function isNamedRecord(input: any): input is NamedRecord {
 }
 ```
 
-In case `records` is `false`:
-
-```ts
-export function isNamedRecord(input: any): input is NamedRecord {
-  return input !== null && typeof input === 'object';
-}
-```
-
 # References
-
-References are only checked if the `references` flag is set to `true`.
 
 **OpenAPI**
 
@@ -295,8 +181,6 @@ References are only checked if the `references` flag is set to `true`.
 
 **Output**
 
-In case `references` is `true`:
-
 ```ts
 export function isNamedComplexObject(input: any): input is NamedComplexObject {
   return (
@@ -309,10 +193,86 @@ export function isNamedComplexObject(input: any): input is NamedComplexObject {
 }
 ```
 
-In case `references` is `false`:
+# Ignoring partial schemas
+
+In case you have expensive to check fields, that don't need to be fully validated, you can easily ignore them, by using the generators `ignore` parameter.
+
+**OpenAPI**
+
+```jsonc
+{
+  // ...
+  "components": {
+    "schemas": {
+      "SchemaWithBigFields": {
+        "type": "object",
+        "required": ["cheapToCheckField", "expensiveField", "expensiveRecord", "expensiveArray"],
+        "properties": {
+          "cheapToCheckField": {
+            "type": "string"
+          },
+          "expensiveField": {
+            "type": "number",
+            "x-ignore-validation": true
+          },
+          "expensiveRecord": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "x-ignore-validation": true
+            }
+          },
+          "expensiveArray": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "x-ignore-validation": true
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+**Generator**
 
 ```ts
-export function isNamedComplexObject(input: any): input is NamedComplexObject {
-  return input !== null && typeof input === 'object';
+typeGuards({
+  ignore: (schema: any) => Boolean(schema['x-ignore-validation']),
+});
+```
+
+**Output**
+
+```ts
+export function isSchemaWithBigFields(input: any): input is SchemaWithBigFields {
+  return (
+    input !== null &&
+    typeof input === 'object' &&
+    typeof input.cheapToCheckField === 'string' &&
+    Array.isArray(input.expensiveArray) &&
+    input.expensiveRecord !== null &&
+    typeof input.expensiveRecord === 'object'
+  );
+}
+```
+
+While omitting the `x-ignore-validation` field or the `ignore` configuration parameter results in fully checking everything:
+
+```ts
+export function isSchemaWithBigFields(input: any): input is SchemaWithBigFields {
+  return (
+    input !== null &&
+    typeof input === 'object' &&
+    typeof input.cheapToCheckField === 'string' &&
+    Array.isArray(input.expensiveArray) &&
+    input.expensiveArray.every((item: any) => typeof item === 'string') &&
+    typeof input.expensiveField === 'number' &&
+    input.expensiveRecord !== null &&
+    typeof input.expensiveRecord === 'object' &&
+    Object.keys(input.expensiveRecord).every((key) => typeof input.expensiveRecord[key] === 'number')
+  );
 }
 ```

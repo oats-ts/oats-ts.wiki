@@ -6,8 +6,8 @@ The types generator will generate a named Typescript type for each named schema 
 
 ### Info
 
-- ID: `json-schema/type-guards`
-- Package: `@oats-ts/json-schema-type-guards-generator`
+- ID: `json-schema/types`
+- Package: `@oats-ts/json-schema-types-generator`
 
 ### Configuration:
 
@@ -16,7 +16,7 @@ The types generator will generate a named Typescript type for each named schema 
 ### Example:
 
 ```ts
-import { types } from `@oats-ts/openapi-types-generator`;
+import { types } from `@oats-ts/json-schema-types-generator`;
 
 const typesGenerator = types({ documentation: true });
 ```

@@ -13,21 +13,16 @@ These validators will never throw an error, no matter what input you pass in. In
 
 ### Configuration
 
-- `references` - In case it's `true`, references will be checked using their respective validators (if any) or with deep checks, otherwise references will not be checked. References for union types, and direct, named references will always be checked, no matter if `references` is `true` or `false`.
-- `arrays` - In case it's `true`, array items will be checked, otherwise arrays will typed checked, and their items never validated.
-- `records` - In case it's `true`, record values will be checked, otherwise records will be type checked, and their key-value pairs never checked.
+- `ignore` - Function that will run with each schema (not just the top level, named schemas), and if it returns `true`, no validator will be generated for the given schema part. This is helpful in case you have big array/record fields or entities, that would be costly to check.
 
 ### Example
 
 ```ts
-import { validators } from `@oats-ts/openapi-validators-generator`;
+import { validators } from `@oats-ts/json-schema-type-guards-generator`;
 
 const validatorsGenerator = validators({
-  name: nameProvider,
-  path: byTarget("src/generated"),
-  references: true,
-  arrays: true,
-  records: true,
+    // Generated validator will be "any"/ommited for all partial schemas that has an x-ignore-validation field which is true.
+  ignore: (schema: any, uri: string) => Boolean(schema["x-ignore-validation"])
 });
 ```
 
@@ -204,6 +199,83 @@ export const namedComplexObjectValidator = object(
       ),
     ),
     stringArrayProperty: optional(array(items(string()))),
+  }),
+);
+```
+
+# Ignoring partial schemas
+
+In case you have expensive to check fields, that don't need to be fully validated, you can easily ignore them, by using the generators `ignore` parameter.
+
+**OpenAPI**
+
+```jsonc
+{
+  // ...
+  "components": {
+    "schemas": {
+      "SchemaWithBigFields": {
+        "type": "object",
+        "required": ["cheapToCheckField", "expensiveField", "expensiveRecord", "expensiveArray"],
+        "properties": {
+          "cheapToCheckField": {
+            "type": "string"
+          },
+          "expensiveField": {
+            "type": "number",
+            "x-ignore-validation": true
+          },
+          "expensiveRecord": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "x-ignore-validation": true
+            }
+          },
+          "expensiveArray": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "x-ignore-validation": true
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+**Generator**
+
+```ts
+validators({
+  ignore: (schema: any) => Boolean(schema['x-ignore-validation']),
+});
+```
+
+**Output**
+
+```ts
+export const schemaWithBigFieldsTypeValidator = object(
+  shape({
+    cheapToCheckField: string(),
+    expensiveArray: array(),
+    expensiveField: any,
+    expensiveRecord: object(),
+  }),
+);
+```
+
+While omitting the `x-ignore-validation` field or the `ignore` configuration parameter results in fully checking everything:
+
+```ts
+export const schemaWithBigFieldsTypeValidator = object(
+  shape({
+    cheapToCheckField: string(),
+    expensiveArray: array(items(string())),
+    expensiveField: number(),
+    expensiveRecord: object(record(string(), number())),
   }),
 );
 ```
