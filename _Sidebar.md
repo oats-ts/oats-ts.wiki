@@ -1,7 +1,6 @@
 - [Home](Home)
-- [Packages](Packages)
 - [OpenAPI](OpenAPI-Workflow)
-  - [Reader](OpenAPI-Reader)
+  <!-- - [Reader](OpenAPI-Reader)
   - [Validator](OpenAPI-Validator)
   - [Generators](OpenAPI-Generators)
     - [Types](Json-Schema-Types)
@@ -10,10 +9,9 @@
     - [Operations](OpenAPI-Operations)
     - [Parameter types](OpenAPI-ParameterTypes)
     - [Api type](OpenAPI-Api)
-  - [Writer](Typescript-Writer)
-- [Generator API](Generator-API)
+  - [Writer](Typescript-Writer) -->
+<!-- - [Generator API](Generator-API)
   - [Readers](Generator-API-Readers)
   - [Content validators](Generator-API-Validators)
   - [Code generators](Generator-API-Code-Generators)
-  - [Writers](Generator-API-Writers)
-- [AsyncAPI](AsyncAPI)
+  - [Writers](Generator-API-Writers) -->
