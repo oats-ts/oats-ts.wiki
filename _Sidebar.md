@@ -2,16 +2,8 @@
 - [OpenAPI](OpenAPI-Workflow)
   - [Reader](OpenAPI-Reader)
   - [Validator](OpenAPI-Validator)
-  - [Generator](OpenAPI-Generator)
-  <!-- - [Types](Json-Schema-Types)
-  - [Type guards](Json-Schema-Type-Guards)
-  - [Validators](Json-Schema-Validators)
-  - [Operations](OpenAPI-Operations)
-  - [Parameter types](OpenAPI-ParameterTypes)
-  - [Api type](OpenAPI-Api)
-  - [Writer](Typescript-Writer) -->
-  <!-- - [Generator API](Generator-API)
-  - [Readers](Generator-API-Readers)
-  - [Content validators](Generator-API-Validators)
-  - [Code generators](Generator-API-Code-Generators)
-  - [Writers](Generator-API-Writers) -->
+  - [Generator(s)](OpenAPI-Generator)
+    <!-- - [Types](Json-Schema-Types)
+    - [Type guards](Json-Schema-Type-Guards)
+    - [Validators](Json-Schema-Validators) -->
+  - [Writer](Typescript-Writer)

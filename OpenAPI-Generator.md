@@ -65,6 +65,22 @@ const withPresetsAndGenerators = generator({
 });
 ```
 
+## Configuration
+
+The main `generator` function can be configured with an object having the following properties:
+
+- `nameProvider: (input: any, originalName: string | undefined, target: string) => string` - A function that determines how each generated artifact is called. For reasonable, convention respecting names use `nameProviders.default()`
+  - `input` is the part of the OpenAPI object tree that the given artifact is based on (eg.: A Schema object or Operation object).
+  - `originalName` optionally appears for pieces of the OpenAPI document, where the name is not part of the object itself (eg.: Schema object).
+  - `target` is one of the names listed [below](#available-generators).
+- `pathProvider: (input: any, name: NameProvider, target: string) => string` - A function that determines where in the disk each artifact is written to (`SourceFile#fileName`). Check `pathProviders.*` for options.
+  - `input` is the part of the OpenAPI object tree that the given artifact is based on (eg.: A Schema object or Operation object).
+  - `name` is a simplified function that takes the `input` and the `target` and delegates to the `nameProvider`.
+  - `target` is one of the names listed [below](#available-generators).
+- `children: OpenAPIGenerator | OpenAPIGenerator[]` - A single generator or a list of generators. See available ones [below](#available-generators).
+- `noEmit?: boolean = false` - When `true`, the generators return no output `SourceFile`s.
+- `name?: string = 'root'` - The name of the root generator, shows up in logs.
+
 ## Available generators
 
 There are a number of code generators available. These are part of certain presets, but can also be used individually, using `generators.create`.

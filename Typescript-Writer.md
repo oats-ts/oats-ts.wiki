@@ -1,21 +1,57 @@
-The Typescript writer is the backbone of typescript serialization for OpenAPI generators, and will be for upcoming generators too, that provide typescript-AST based outputs.
+The writer step is responsible for taking the output of the [generator step](OpenAPI-Generator) and writing it's outputs to the disk. The typescript writer takes typescript `SourceFile`s (this is Typescript's in-memory representation of an AST + file location) and writes them to the desired location.
 
-## Configuration:
+Additionally it can add leading / trailing comments to your files, this is ideal for warning people that the file is generated and should be edited manually, or for disabling certain linter rules for the generated files.
 
-- `stringify(module)` - As the only mandatory parameter, this configurable function's purpose is to turn typescript AST to string. The only out-of-the-box way to do so is using [prettier](https://prettier.io) (examples below).
-- `write(path, content)`- (optional) Configurable function for writing the output of stringify to the disk. Can be omitted, but in case you want to configure something low level, this is your chance.
+## Example
 
-## Basic usage
+### Basic usage
+
+Basic usage, formats the code using your project's prettier configuration.
 
 ```ts
-import { prettierStringify, writer } from "@oats-ts/typescript-writer";
-import fs from "fs";
-import path from "path";
+import { writers, formatters } from '@oats-ts/openapi';
+import prettierConfig from './.prettierrc.json';
 
-const typescriptWriter = writer({
-  // It's best to reuse the prettier config in your project, and use it here, so formatting is uniform.
-  stringify: prettierStringify(
-    JSON.parse(fs.readFileSync(path.resolve(".prettierrc"), "utf-8"))
-  ),
+const writer = writers.typescript({
+  format: formatters.prettier(prettierConfig),
 });
 ```
+
+### With comments
+
+Adds comments, first leading comment in the file warns about the fact that the file is generated, then it disables some `eslint` rules, then the trailing comment re-enables these rules, so other code is not affected (this is just an example, generated code will not break these rules).
+
+```ts
+import { writers, formatters } from '@oats-ts/openapi';
+import prettierConfig from './.prettierrc.json';
+
+const writer = writers.typescript({
+  format: formatters.prettier(prettierConfig),
+  comments: {
+    leadingComments: [
+      {
+        type: 'block',
+        text: 'This is a generated file, please do not edit by hand!',
+      },
+      {
+        type: 'block',
+        text: 'eslint-disable no-console, no-alert',
+      },
+    ],
+    trailingComments: [
+      {
+        type: 'block',
+        text: 'eslint-enable no-console, no-alert',
+      },
+    ],
+  },
+});
+```
+
+## Configuration
+
+The default `typescript.writer` can be configured with an object, with the following fields:
+
+- `comments: CommentsConfig` - Adds leading / trailing comments to each generated file.
+- `format(code: string): string` - Formats the code, before writing to the disk. Default formatter shipping with oats is `formatters.prettier()`.
+- `write(path: string, content: string): Promise<void>` - Writes the stringified, possibly formatted `content` to the disk at `path`.
